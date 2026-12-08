@@ -16,14 +16,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
       - name: Extract project
         run: |
           unzip DaftarKhoneh_Android10-16_Source.zip -d project
 
       - name: Build APK
         run: |
-          cd project
-          gradle assembleDebug
+          gradle -p project assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
